@@ -1,0 +1,264 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #15162e, #252542);
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.calculator-container {
+    background-color: #0e0f1a;
+    padding: 25px;
+    border-radius: 20px;
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.6);
+    width: 360px;
+}
+
+#display {
+    width: 100%;
+    height: 70px;
+    background-color: #1a1a2e;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    color: #00d2ff;
+    font-size: 2.2rem;
+    text-align: right;
+    padding: 10px 20px;
+    margin-bottom: 25px;
+}
+
+.button-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    outline: none;
+    border-radius: 12px;
+    font-size: 1.25rem;
+    font-weight: 600;
+    cursor: pointer;
+    background-color: #252542;
+    color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+button:hover {
+    background-color: #31315c;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+button:nth-child(2), button:nth-child(3), button:nth-child(8), button:nth-child(12), button:nth-child(16) {
+    color: #ff9f0a;
+}
+
+.btn-clear, .btn-del {
+    background-color: #ff3b30;
+    color: #ffffff;
+}
+
+.btn-clear:hover, .btn-del:hover {
+    background-color: #d32f2f;
+}
+
+.btn-equal {
+    grid-row: span 2;
+    height: 132px;
+    background-color: #ff9f0a;
+    color: #ffffff;
+}
+
+.btn-equal:hover {
+    background-color: #e18c07;
+}
+
+.btn-zero {
+    grid-column: span 2;
+}
+
+.divider {
+    border: 0;
+    height: 1px;
+    background: rgba(255, 255, 255, 0.1);
+    margin: 20px 0;
+}
+
+/* Extension Feature Interface Controls styling */
+.extension-nav {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.nav-tab {
+    flex: 1;
+    height: 40px;
+    font-size: 0.9rem;
+    background-color: #1a1d30;
+    color: #a0a5c0;
+    border-radius: 8px;
+}
+
+.nav-tab.active {
+    background-color: #00d2ff;
+    color: #090a10;
+}
+
+.panel-content {
+    background-color: #121422;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.btn-action {
+    width: 100%;
+    height: 42px;
+    font-size: 0.95rem;
+    background-color: #252942;
+    color: #00d2ff;
+    border-radius: 8px;
+    margin-top: 10px;
+}
+
+.btn-action:hover {
+    background-color: #2d3250;
+}
+
+/* Weather UI Layout specs */
+.weather-row {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 5px;
+}
+
+.weather-card {
+    flex: 1;
+    background-color: #1a1d30;
+    padding: 12px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.weather-card i {
+    font-size: 1.5rem;
+}
+
+.icon-temp { color: #ff453a; }
+.icon-humid { color: #0a84ff; }
+
+.weather-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.weather-info .label {
+    font-size: 0.75rem;
+    color: #8e8e93;
+}
+
+.weather-info .value {
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+/* Contacts Saver Layout UI specs */
+.contact-inputs {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.contact-inputs input {
+    height: 38px;
+    background-color: #1a1d30;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 6px;
+    color: white;
+    padding: 0 12px;
+    outline: none;
+    font-size: 0.9rem;
+}
+
+.contact-inputs input:focus {
+    border-color: #00d2ff;
+}
+
+.save-btn {
+    background-color: #34c759;
+    color: white;
+    margin-top: 2px;
+}
+
+.save-btn:hover {
+    background-color: #28a745;
+}
+
+.contacts-list-wrapper h4 {
+    font-size: 0.8rem;
+    color: #8e8e93;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+#contacts-list {
+    list-style: none;
+    max-height: 110px;
+    overflow-y: auto;
+    padding-right: 5px;
+}
+
+#contacts-list li {
+    background-color: #1a1d30;
+    padding: 8px 12px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.85rem;
+}
+
+#contacts-list li strong {
+    color: #00d2ff;
+}
+
+#contacts-list li .phone-span {
+    color: #a0a5c0;
+}
+
+.empty-msg {
+    justify-content: center !important;
+    color: #8e8e93 !important;
+    font-style: italic;
+    background: transparent !important;
+}

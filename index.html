@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeAlpha Advanced Calculator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="calculator-container">
+        <input type="text" id="display" disabled placeholder="0">
+        
+        <div class="button-grid">
+            <button class="btn-clear" onclick="clearScreen()">C</button>
+            <button onclick="appendValue('/')">÷</button>
+            <button onclick="appendValue('*')">×</button>
+            <button class="btn-del" onclick="deleteDigit()">DEL</button>
+            
+            <button onclick="appendValue('7')">7</button>
+            <button onclick="appendValue('8')">8</button>
+            <button onclick="appendValue('9')">9</button>
+            <button onclick="appendValue('-')">-</button>
+            
+            <button onclick="appendValue('4')">4</button>
+            <button onclick="appendValue('5')">5</button>
+            <button onclick="appendValue('6')">6</button>
+            <button onclick="appendValue('+')">+</button>
+            
+            <button onclick="appendValue('1')">1</button>
+            <button onclick="appendValue('2')">2</button>
+            <button onclick="appendValue('3')">3</button>
+            <button class="btn-equal" onclick="calculateResult()">=</button>
+            
+            <button class="btn-zero" onclick="appendValue('0')">0</button>
+            <button onclick="appendValue('.')">.</button>
+        </div>
+
+        <hr class="divider">
+
+        <div class="extension-nav">
+            <button class="nav-tab active" id="tab-weather" onclick="switchTab('weather')"><i class="fas fa-cloud-sun"></i> Weather</button>
+            <button class="nav-tab" id="tab-contacts" onclick="switchTab('contacts')"><i class="fas fa-address-book"></i> Contacts</button>
+        </div>
+
+        <div id="weather-panel" class="panel-content">
+            <div class="weather-row">
+                <div class="weather-card">
+                    <i class="fas fa-thermometer-half icon-temp"></i>
+                    <div class="weather-info">
+                        <span class="label">Temperature</span>
+                        <span class="value" id="temp-display">--°C</span>
+                    </div>
+                </div>
+                <div class="weather-card">
+                    <i class="fas fa-tint icon-humid"></i>
+                    <div class="weather-info">
+                        <span class="label">Humidity</span>
+                        <span class="value" id="humidity-display">--%</span>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-action" onclick="fetchSimulatedWeather()"><i class="fas fa-sync-alt"></i> Scan Environment</button>
+        </div>
+
+        <div id="contacts-panel" class="panel-content hidden">
+            <div class="contact-inputs">
+                <input type="text" id="contact-name" placeholder="Contact Name">
+                <input type="tel" id="contact-phone" maxlength="10" placeholder="10-Digit Phone Number">
+                <button class="btn-action save-btn" onclick="saveContact()"><i class="fas fa-plus"></i> Save</button>
+            </div>
+            <div class="contacts-list-wrapper">
+                <h4>Saved Directory</h4>
+                <ul id="contacts-list">
+                    <li class="empty-msg">No contacts stored yet.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
